@@ -1,5 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "@/components/ProtectedRoute";
+import Layout from "@/components/Layout";
+import { Toaster } from "@/components/ui/sonner";
 import LandingPage from "@/pages/LandingPage";
 import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
@@ -8,27 +10,34 @@ import AdminPage from "@/pages/AdminPage";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        {/* Hamı üçün açıq */}
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<RegisterPage />} />
+    <>
+      <Toaster />
+      <BrowserRouter>
+        <Routes>
+          {/* Hamı üçün açıq */}
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
 
-        {/* Yalnız giriş edənlər */}
-        <Route element={<ProtectedRoute />}>
-          <Route path="/dashboard" element={<DashboardPage />} />
-        </Route>
+          {/* Yalnız giriş edənlər (Layout ilə) */}
+          <Route element={<ProtectedRoute />}>
+            <Route element={<Layout />}>
+              <Route path="/dashboard" element={<DashboardPage />} />
+            </Route>
+          </Route>
 
-        {/* Yalnız admin */}
-        <Route element={<ProtectedRoute adminOnly />}>
-          <Route path="/admin" element={<AdminPage />} />
-        </Route>
+          {/* Yalnız admin (Layout ilə) */}
+          <Route element={<ProtectedRoute adminOnly />}>
+            <Route element={<Layout />}>
+              <Route path="/admin" element={<AdminPage />} />
+            </Route>
+          </Route>
 
-        {/* Tanınmayan ünvan */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
+          {/* Tanınmayan ünvan */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </>
   );
 }
 
