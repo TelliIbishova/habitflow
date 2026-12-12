@@ -6,6 +6,7 @@ import LandingPage from "@/pages/LandingPage";
 import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
 import DashboardPage from "@/pages/DashboardPage";
+import StatsPage from "@/pages/StatsPage";
 import AdminPage from "@/pages/AdminPage";
 
 function App() {
@@ -23,6 +24,7 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route element={<Layout />}>
               <Route path="/dashboard" element={<DashboardPage />} />
+              <Route path="/statistics" element={<StatsPage />} />
             </Route>
           </Route>
 
