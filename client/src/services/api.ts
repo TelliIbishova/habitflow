@@ -33,6 +33,39 @@ export interface Stats {
   last30Days: { date: string; count: number }[];
 }
 
+export interface AdminUser {
+  id: string;
+  name: string;
+  email: string;
+  role: "user" | "admin";
+  isBlocked: boolean;
+  createdAt: string;
+  habitCount: number;
+}
+
+export interface AdminStats {
+  userCount: number;
+  blockedCount: number;
+  habitCount: number;
+  logCount: number;
+  last7Days: { date: string; count: number }[];
+}
+
+export interface Template {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  icon: string;
+}
+
+export interface TemplateInput {
+  title: string;
+  description?: string;
+  category?: string;
+  icon?: string;
+}
+
 export const api = createApi({
   reducerPath: "api",
   baseQuery: fetchBaseQuery({
@@ -43,7 +76,7 @@ export const api = createApi({
       return headers;
     },
   }),
-  tagTypes: ["Habit", "Stats"],
+  tagTypes: ["Habit", "Stats", "AdminUser", "AdminStats", "Template"],
   endpoints: (builder) => ({
     // ---- Auth ----
     login: builder.mutation<AuthResponse, { email: string; password: string }>({
@@ -90,6 +123,53 @@ export const api = createApi({
       query: () => "/habits/stats",
       providesTags: ["Stats"],
     }),
+
+    // ---- Admin ----
+    getAdminStats: builder.query<AdminStats, void>({
+      query: () => "/admin/stats",
+      providesTags: ["AdminStats"],
+    }),
+    getAdminUsers: builder.query<AdminUser[], void>({
+      query: () => "/admin/users",
+      providesTags: ["AdminUser"],
+    }),
+    updateAdminUser: builder.mutation<
+      unknown,
+      { id: string; role?: "user" | "admin"; isBlocked?: boolean }
+    >({
+      query: ({ id, ...body }) => ({
+        url: `/admin/users/${id}`,
+        method: "PATCH",
+        body,
+      }),
+      invalidatesTags: ["AdminUser", "AdminStats"],
+    }),
+    deleteAdminUser: builder.mutation<unknown, string>({
+      query: (id) => ({ url: `/admin/users/${id}`, method: "DELETE" }),
+      invalidatesTags: ["AdminUser", "AdminStats"],
+    }),
+
+    // ---- Templates ----
+    getTemplates: builder.query<Template[], void>({
+      query: () => "/templates",
+      providesTags: ["Template"],
+    }),
+    createTemplate: builder.mutation<unknown, TemplateInput>({
+      query: (body) => ({ url: "/templates", method: "POST", body }),
+      invalidatesTags: ["Template"],
+    }),
+    updateTemplate: builder.mutation<unknown, { id: string } & TemplateInput>({
+      query: ({ id, ...body }) => ({
+        url: `/templates/${id}`,
+        method: "PUT",
+        body,
+      }),
+      invalidatesTags: ["Template"],
+    }),
+    deleteTemplate: builder.mutation<unknown, string>({
+      query: (id) => ({ url: `/templates/${id}`, method: "DELETE" }),
+      invalidatesTags: ["Template"],
+    }),
   }),
 });
 
@@ -103,4 +183,12 @@ export const {
   useDeleteHabitMutation,
   useCheckHabitMutation,
   useGetStatsQuery,
+  useGetAdminStatsQuery,
+  useGetAdminUsersQuery,
+  useUpdateAdminUserMutation,
+  useDeleteAdminUserMutation,
+  useGetTemplatesQuery,
+  useCreateTemplateMutation,
+  useUpdateTemplateMutation,
+  useDeleteTemplateMutation,
 } = api;
