@@ -9,8 +9,15 @@ const templateRoutes = require("./routes/templateRoutes");
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL }));
+// Sondakı "/" işarəsini təmizləyir (məs. https://site.vercel.app/ -> https://site.vercel.app)
+const clientUrl = (process.env.CLIENT_URL || "").replace(/\/+$/, "");
+
+app.use(cors({ origin: clientUrl }));
 app.use(express.json());
+
+app.get("/", (req, res) => {
+  res.json({ message: "HabitFlow API" });
+});
 
 app.get("/api/health", (req, res) => {
   res.json({ status: "ok", message: "HabitFlow API işləyir" });
