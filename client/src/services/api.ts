@@ -1,6 +1,12 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import {
+  createApi,
+  fetchBaseQuery,
+  type BaseQueryFn,
+  type FetchArgs,
+  type FetchBaseQueryError,
+} from "@reduxjs/toolkit/query/react";
 import type { RootState } from "@/app/store";
-import type { User } from "@/features/auth/authSlice";
+import { logout, type User } from "@/features/auth/authSlice";
 
 interface AuthResponse {
   token: string;
@@ -66,16 +72,35 @@ export interface TemplateInput {
   icon?: string;
 }
 
+const rawBaseQuery = fetchBaseQuery({
+  baseUrl: import.meta.env.VITE_API_URL,
+  prepareHeaders: (headers, { getState }) => {
+    const token = (getState() as RootState).auth.token;
+    if (token) headers.set("Authorization", `Bearer ${token}`);
+    return headers;
+  },
+});
+
+// 401 gələndə (token bitib) istifadəçini avtomatik çıxar
+const baseQueryWithAuth: BaseQueryFn<
+  string | FetchArgs,
+  unknown,
+  FetchBaseQueryError
+> = async (args, api, extraOptions) => {
+  const result = await rawBaseQuery(args, api, extraOptions);
+
+  const url = typeof args === "string" ? args : args.url;
+  const isAuthRoute = url === "/auth/login" || url === "/auth/register";
+
+  if (result.error?.status === 401 && !isAuthRoute) {
+    api.dispatch(logout());
+  }
+  return result;
+};
+
 export const api = createApi({
   reducerPath: "api",
-  baseQuery: fetchBaseQuery({
-    baseUrl: import.meta.env.VITE_API_URL,
-    prepareHeaders: (headers, { getState }) => {
-      const token = (getState() as RootState).auth.token;
-      if (token) headers.set("Authorization", `Bearer ${token}`);
-      return headers;
-    },
-  }),
+  baseQuery: baseQueryWithAuth,
   tagTypes: ["Habit", "Stats", "AdminUser", "AdminStats", "Template"],
   endpoints: (builder) => ({
     // ---- Auth ----
