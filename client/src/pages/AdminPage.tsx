@@ -54,8 +54,8 @@ const errMsg = (err: unknown) =>
 function Overview() {
   const { data, isLoading } = useGetAdminStatsQuery();
 
-  if (isLoading) return <p className="text-gray-500">Yüklənir...</p>;
-  if (!data) return <p className="text-red-600">Yüklənmədi.</p>;
+  if (isLoading) return <p className="text-muted-foreground">Yüklənir...</p>;
+  if (!data) return <p className="text-destructive">Yüklənmədi.</p>;
 
   const cards = [
     { label: "İstifadəçi", value: data.userCount, icon: "👥" },
@@ -76,7 +76,7 @@ function Overview() {
             <CardContent className="p-4">
               <div className="text-2xl">{c.icon}</div>
               <div className="text-2xl font-bold mt-1">{c.value}</div>
-              <div className="text-sm text-gray-500">{c.label}</div>
+              <div className="text-sm text-muted-foreground">{c.label}</div>
             </CardContent>
           </Card>
         ))}
@@ -89,11 +89,19 @@ function Overview() {
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chart}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" strokeOpacity={0.15} />
                 <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                <Tooltip formatter={(v) => [v, "Yeni istifadəçi"]} />
-                <Bar dataKey="count" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                <Tooltip
+  contentStyle={{
+    backgroundColor: "var(--card)",
+    border: "1px solid var(--border)",
+    borderRadius: 8,
+    color: "var(--foreground)",
+  }}
+  formatter={(v) => [v, "Yeni istifadəçi"]}
+/>
+                <Bar dataKey="count" fill="#4F8CC9" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -137,7 +145,7 @@ function Users() {
     }
   };
 
-  if (isLoading) return <p className="text-gray-500">Yüklənir...</p>;
+  if (isLoading) return <p className="text-muted-foreground">Yüklənir...</p>;
 
   return (
     <>
@@ -348,7 +356,7 @@ function Templates() {
     }
   };
 
-  if (isLoading) return <p className="text-gray-500">Yüklənir...</p>;
+  if (isLoading) return <p className="text-muted-foreground">Yüklənir...</p>;
 
   return (
     <div className="space-y-4">
@@ -357,7 +365,7 @@ function Templates() {
       </div>
 
       {templates?.length === 0 && (
-        <div className="text-center py-12 border-2 border-dashed rounded-lg text-gray-500">
+        <div className="text-center py-12 border-2 border-dashed rounded-lg text-muted-foreground">
           Hələ şablon yoxdur.
         </div>
       )}
@@ -369,7 +377,7 @@ function Templates() {
               <div className="text-3xl">{t.icon}</div>
               <div className="flex-1 min-w-0">
                 <div className="font-semibold">{t.title}</div>
-                <div className="text-sm text-gray-500 truncate">{t.description}</div>
+                <div className="text-sm text-muted-foreground truncate">{t.description}</div>
                 <Badge variant="secondary" className="mt-1">
                   {t.category}
                 </Badge>

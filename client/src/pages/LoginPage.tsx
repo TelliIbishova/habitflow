@@ -6,6 +6,7 @@ import { setCredentials } from "@/features/auth/authSlice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import ThemeToggle from "@/components/ThemeToggle";
 import {
   Card,
   CardContent,
@@ -38,50 +39,72 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4">
-      <Card className="w-full max-w-sm">
-        <CardHeader>
-          <CardTitle>Daxil ol</CardTitle>
-          <CardDescription>HabitFlow hesabınıza giriş edin</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="password">Şifrə</Label>
-              <Input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
-            </div>
+    <div className="min-h-screen bg-background text-foreground relative flex items-center justify-center p-4">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[360px] bg-gradient-to-b from-primary/20 via-primary/5 to-transparent" />
 
-            {error && <p className="text-sm text-red-600">{error}</p>}
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
 
-            <Button type="submit" className="w-full" disabled={isLoading}>
-              {isLoading ? "Gözləyin..." : "Daxil ol"}
-            </Button>
+      <div className="relative w-full max-w-sm space-y-6">
+        <Link to="/" className="block text-center text-2xl font-bold">
+          🔥 Habit<span className="text-primary">Flow</span>
+        </Link>
 
-            <p className="text-sm text-center text-gray-600">
-              Hesabınız yoxdur?{" "}
-              <Link to="/register" className="underline font-medium">
-                Qeydiyyatdan keçin
-              </Link>
-            </p>
-          </form>
-        </CardContent>
-      </Card>
+        <Card className="shadow-xl">
+          <CardHeader>
+            <CardTitle>Daxil ol</CardTitle>
+            <CardDescription>HabitFlow hesabınıza giriş edin</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="password">Şifrə</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                />
+              </div>
+
+              {error && (
+                <p className="text-sm text-destructive bg-destructive/10 rounded-md px-3 py-2">
+                  {error}
+                </p>
+              )}
+
+              <Button type="submit" className="w-full" disabled={isLoading}>
+                {isLoading ? "Gözləyin..." : "Daxil ol"}
+              </Button>
+
+              <p className="text-sm text-center text-muted-foreground">
+                Hesabınız yoxdur?{" "}
+                <Link to="/register" className="text-primary font-medium hover:underline">
+                  Qeydiyyatdan keçin
+                </Link>
+              </p>
+            </form>
+          </CardContent>
+        </Card>
+
+        <p className="text-center text-sm">
+          <Link to="/" className="text-muted-foreground hover:text-foreground">
+            ← Ana səhifəyə qayıt
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

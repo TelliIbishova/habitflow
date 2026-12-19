@@ -60,17 +60,39 @@ export default function HabitCard({ habit }: Props) {
 
   return (
     <>
-      <Card className="border-l-4" style={{ borderLeftColor: habit.color }}>
+      <Card
+        className={`border-l-4 transition-all hover:shadow-md ${
+          habit.doneToday ? "bg-primary/5" : ""
+        }`}
+        style={{ borderLeftColor: habit.color }}
+      >
         <CardContent className="flex items-center gap-4 p-4">
-          <div className="text-3xl">{habit.icon}</div>
+          <div
+            className="text-3xl w-12 h-12 rounded-xl flex items-center justify-center shrink-0"
+            style={{ backgroundColor: habit.color + "22" }}
+          >
+            {habit.icon}
+          </div>
 
           <div className="flex-1 min-w-0">
-            <h3 className="font-semibold truncate">{habit.title}</h3>
+            <h3
+              className={`font-semibold truncate ${
+                habit.doneToday ? "text-muted-foreground line-through" : ""
+              }`}
+            >
+              {habit.title}
+            </h3>
             {habit.description && (
-              <p className="text-sm text-gray-500 truncate">{habit.description}</p>
+              <p className="text-sm text-muted-foreground truncate">
+                {habit.description}
+              </p>
             )}
             <div className="flex flex-wrap gap-2 mt-2">
-              <Badge variant="secondary">🔥 {habit.currentStreak} gün</Badge>
+              <Badge
+                variant={habit.currentStreak > 0 ? "default" : "secondary"}
+              >
+                🔥 {habit.currentStreak} gün
+              </Badge>
               <Badge variant="outline">Rekord: {habit.longestStreak}</Badge>
             </div>
           </div>
@@ -98,7 +120,6 @@ export default function HabitCard({ habit }: Props) {
         </CardContent>
       </Card>
 
-      {/* key: redaktə açılanda sahələr vərdişin cari məlumatı ilə dolsun */}
       <HabitFormDialog
         key={editOpen ? "open" : "closed"}
         open={editOpen}

@@ -4,10 +4,13 @@ import type { RootState } from "@/app/store";
 import { logout } from "@/features/auth/authSlice";
 import { api } from "@/services/api";
 import { Button } from "@/components/ui/button";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
-  `text-sm font-medium px-2 py-1 rounded-md ${
-    isActive ? "bg-gray-100 text-black" : "text-gray-600 hover:text-black"
+  `text-sm font-medium px-3 py-1.5 rounded-md transition-colors ${
+    isActive
+      ? "bg-primary/10 text-primary"
+      : "text-muted-foreground hover:text-foreground hover:bg-muted"
   }`;
 
 export default function Layout() {
@@ -17,18 +20,17 @@ export default function Layout() {
 
   const handleLogout = () => {
     dispatch(logout());
-    // Əvvəlki istifadəçinin cache-dəki məlumatını təmizlə
     dispatch(api.util.resetApiState());
     navigate("/login");
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <header className="bg-white border-b">
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="sticky top-0 z-40 border-b bg-card/80 backdrop-blur">
         <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <Link to="/dashboard" className="text-lg font-bold">
-              🔥 HabitFlow
+              🔥 Habit<span className="text-primary">Flow</span>
             </Link>
             <nav className="flex items-center gap-1">
               <NavLink to="/dashboard" className={navClass}>
@@ -37,18 +39,19 @@ export default function Layout() {
               <NavLink to="/statistics" className={navClass}>
                 Statistika
               </NavLink>
+              {user?.role === "admin" && (
+                <NavLink to="/admin" className={navClass}>
+                  Admin panel
+                </NavLink>
+              )}
             </nav>
           </div>
 
-          <div className="flex items-center gap-3">
-            {user?.role === "admin" && (
-              <Link to="/admin" className="text-sm font-medium underline">
-                Admin panel
-              </Link>
-            )}
-            <span className="text-sm text-gray-600 hidden sm:inline">
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-muted-foreground hidden sm:inline">
               {user?.name}
             </span>
+            <ThemeToggle />
             <Button variant="outline" size="sm" onClick={handleLogout}>
               Çıxış
             </Button>

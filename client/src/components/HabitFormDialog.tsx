@@ -105,7 +105,7 @@ export default function HabitFormDialog({ open, onOpenChange, habit }: Props) {
                   type="button"
                   onClick={() => setIcon(i)}
                   className={`text-xl w-10 h-10 rounded-md border ${
-                    icon === i ? "border-black bg-gray-100" : "border-gray-200"
+                    icon === i ? "border-primary bg-primary/10" : "border-border"
                   }`}
                 >
                   {i}
@@ -123,7 +123,7 @@ export default function HabitFormDialog({ open, onOpenChange, habit }: Props) {
                   type="button"
                   onClick={() => setColor(c)}
                   className={`w-8 h-8 rounded-full border-2 ${
-                    color === c ? "border-black" : "border-transparent"
+                    color === c ? "border-foreground" : "border-transparent"
                   }`}
                   style={{ backgroundColor: c }}
                 />
