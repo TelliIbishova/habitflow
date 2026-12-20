@@ -12,6 +12,8 @@ const habitSchema = new mongoose.Schema(
     color: { type: String, default: "#6366f1" },
     icon: { type: String, default: "⭐" },
     isArchived: { type: Boolean, default: false },
+    // Xüsusi vərdiş: profil açıq olsa belə başqalarına göstərilmir
+    isPrivate: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

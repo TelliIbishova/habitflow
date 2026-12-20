@@ -13,6 +13,8 @@ const userSchema = new mongoose.Schema(
     passwordHash: { type: String, required: true },
     role: { type: String, enum: ["user", "admin"], default: "user" },
     isBlocked: { type: Boolean, default: false },
+    // İcma: profil standart olaraq gizlidir, istifadəçi özü açır
+    isPublic: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

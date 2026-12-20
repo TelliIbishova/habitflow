@@ -25,6 +25,7 @@ exports.getHabits = async (req, res) => {
         description: habit.description,
         color: habit.color,
         icon: habit.icon,
+        isPrivate: habit.isPrivate === true,
         doneToday: dates.includes(today),
         currentStreak: current,
         longestStreak: longest,
@@ -41,7 +42,7 @@ exports.getHabits = async (req, res) => {
 // Yeni vərdiş
 exports.createHabit = async (req, res) => {
   try {
-    const { title, description, color, icon } = req.body;
+    const { title, description, color, icon, isPrivate } = req.body;
 
     if (!title || !title.trim()) {
       return res.status(400).json({ message: "Vərdişin adı tələb olunur" });
@@ -53,6 +54,7 @@ exports.createHabit = async (req, res) => {
       description,
       color,
       icon,
+      isPrivate: isPrivate === true,
     });
 
     res.status(201).json(habit);
@@ -64,7 +66,7 @@ exports.createHabit = async (req, res) => {
 // Vərdişi redaktə et
 exports.updateHabit = async (req, res) => {
   try {
-    const { title, description, color, icon, isArchived } = req.body;
+    const { title, description, color, icon, isArchived , isPrivate } = req.body;
 
     const habit = await Habit.findOne({
       _id: req.params.id,
@@ -79,6 +81,7 @@ exports.updateHabit = async (req, res) => {
     if (color !== undefined) habit.color = color;
     if (icon !== undefined) habit.icon = icon;
     if (isArchived !== undefined) habit.isArchived = isArchived;
+    if (isPrivate !== undefined) habit.isPrivate = isPrivate === true;
 
     await habit.save();
     res.json(habit);

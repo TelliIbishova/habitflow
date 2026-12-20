@@ -27,17 +27,20 @@ export default function Layout() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-40 border-b bg-card/80 backdrop-blur">
-        <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link to="/dashboard" className="text-lg font-bold">
+        <div className="max-w-5xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-4 min-w-0">
+            <Link to="/dashboard" className="text-lg font-bold shrink-0">
               🔥 Habit<span className="text-primary">Flow</span>
             </Link>
-            <nav className="flex items-center gap-1">
+            <nav className="flex items-center gap-1 overflow-x-auto">
               <NavLink to="/dashboard" className={navClass}>
                 Vərdişlər
               </NavLink>
               <NavLink to="/statistics" className={navClass}>
                 Statistika
+              </NavLink>
+              <NavLink to="/community" className={navClass}>
+                İcma
               </NavLink>
               {user?.role === "admin" && (
                 <NavLink to="/admin" className={navClass}>
@@ -47,7 +50,7 @@ export default function Layout() {
             </nav>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <span className="text-sm text-muted-foreground hidden sm:inline">
               {user?.name}
             </span>

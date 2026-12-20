@@ -6,6 +6,7 @@ const authRoutes = require("./routes/authRoutes");
 const habitRoutes = require("./routes/habitRoutes");
 const adminRoutes = require("./routes/adminRoutes");
 const templateRoutes = require("./routes/templateRoutes");
+const communityRoutes = require("./routes/communityRoutes");
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/habits", habitRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/templates", templateRoutes);
+app.use("/api/community", communityRoutes);
 
 const PORT = process.env.PORT || 5000;
 

@@ -19,6 +19,7 @@ export interface Habit {
   description: string;
   color: string;
   icon: string;
+  isPrivate: boolean;
   doneToday: boolean;
   currentStreak: number;
   longestStreak: number;
@@ -31,6 +32,7 @@ export interface HabitInput {
   color?: string;
   icon?: string;
   isArchived?: boolean;
+  isPrivate?: boolean;
 }
 
 export interface Stats {
@@ -72,6 +74,35 @@ export interface TemplateInput {
   icon?: string;
 }
 
+export interface LeaderboardRow {
+  id: string;
+  name: string;
+  habitCount: number;
+  doneToday: number;
+  bestStreak: number;
+  weekCount: number;
+  totalDone: number;
+  isMe: boolean;
+}
+
+export interface PublicHabit {
+  id: string;
+  title: string;
+  icon: string;
+  color: string;
+  doneToday: boolean;
+  currentStreak: number;
+  longestStreak: number;
+  totalDone: number;
+}
+
+export interface PublicProfile {
+  id: string;
+  name: string;
+  joinedAt: string;
+  habits: PublicHabit[];
+  last30Days: { date: string; count: number }[];
+}
 const rawBaseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_API_URL,
   prepareHeaders: (headers, { getState }) => {
@@ -101,7 +132,7 @@ const baseQueryWithAuth: BaseQueryFn<
 export const api = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithAuth,
-  tagTypes: ["Habit", "Stats", "AdminUser", "AdminStats", "Template"],
+  tagTypes: ["Habit", "Stats", "AdminUser", "AdminStats", "Template", "Community"],
   endpoints: (builder) => ({
     // ---- Auth ----
     login: builder.mutation<AuthResponse, { email: string; password: string }>({
@@ -124,7 +155,7 @@ export const api = createApi({
     }),
     createHabit: builder.mutation<unknown, HabitInput>({
       query: (body) => ({ url: "/habits", method: "POST", body }),
-      invalidatesTags: ["Habit", "Stats"],
+      invalidatesTags: ["Habit", "Stats", "Community" ],
     }),
     updateHabit: builder.mutation<unknown, { id: string } & HabitInput>({
       query: ({ id, ...body }) => ({
@@ -132,15 +163,15 @@ export const api = createApi({
         method: "PUT",
         body,
       }),
-      invalidatesTags: ["Habit", "Stats"],
+      invalidatesTags: ["Habit", "Stats", "Community"],
     }),
     deleteHabit: builder.mutation<unknown, string>({
       query: (id) => ({ url: `/habits/${id}`, method: "DELETE" }),
-      invalidatesTags: ["Habit", "Stats"],
+      invalidatesTags: ["Habit", "Stats", "Community"],
     }),
     checkHabit: builder.mutation<unknown, string>({
       query: (id) => ({ url: `/habits/${id}/check`, method: "POST" }),
-      invalidatesTags: ["Habit", "Stats"],
+      invalidatesTags: ["Habit", "Stats", "Community"],
     }),
 
     // ---- Stats ----
@@ -195,6 +226,19 @@ export const api = createApi({
       query: (id) => ({ url: `/templates/${id}`, method: "DELETE" }),
       invalidatesTags: ["Template"],
     }),
+        // ---- Community ----
+    updateProfile: builder.mutation<{ user: User }, { isPublic: boolean }>({
+      query: (body) => ({ url: "/auth/profile", method: "PATCH", body }),
+      invalidatesTags: ["Community"],
+    }),
+    getLeaderboard: builder.query<LeaderboardRow[], void>({
+      query: () => "/community/leaderboard",
+      providesTags: ["Community"],
+    }),
+    getPublicProfile: builder.query<PublicProfile, string>({
+      query: (id) => `/community/users/${id}`,
+      providesTags: ["Community"],
+    }),
   }),
 });
 
@@ -216,4 +260,7 @@ export const {
   useCreateTemplateMutation,
   useUpdateTemplateMutation,
   useDeleteTemplateMutation,
+  useUpdateProfileMutation,
+  useGetLeaderboardQuery,
+  useGetPublicProfileQuery,
 } = api;

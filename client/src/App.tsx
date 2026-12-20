@@ -7,6 +7,8 @@ import LoginPage from "@/pages/LoginPage";
 import RegisterPage from "@/pages/RegisterPage";
 import DashboardPage from "@/pages/DashboardPage";
 import StatsPage from "@/pages/StatsPage";
+import CommunityPage from "@/pages/CommunityPage";
+import CommunityProfilePage from "@/pages/CommunityProfilePage";
 import AdminPage from "@/pages/AdminPage";
 import NotFoundPage from "@/pages/NotFoundPage";
 
@@ -26,6 +28,8 @@ function App() {
             <Route element={<Layout />}>
               <Route path="/dashboard" element={<DashboardPage />} />
               <Route path="/statistics" element={<StatsPage />} />
+              <Route path="/community" element={<CommunityPage />} />
+              <Route path="/community/:id" element={<CommunityProfilePage />} />
             </Route>
           </Route>
 

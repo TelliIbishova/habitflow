@@ -40,6 +40,7 @@ export default function HabitFormDialog({ open, onOpenChange, habit }: Props) {
   const [description, setDescription] = useState(habit?.description ?? "");
   const [icon, setIcon] = useState(habit?.icon ?? ICONS[0]);
   const [color, setColor] = useState(habit?.color ?? COLORS[0]);
+  const [isPrivate, setIsPrivate] = useState(habit?.isPrivate ?? false);
 
   const [createHabit, { isLoading: creating }] = useCreateHabitMutation();
   const [updateHabit, { isLoading: updating }] = useUpdateHabitMutation();
@@ -51,15 +52,29 @@ export default function HabitFormDialog({ open, onOpenChange, habit }: Props) {
 
     try {
       if (habit) {
-        await updateHabit({ id: habit.id, title, description, icon, color }).unwrap();
+        await updateHabit({
+          id: habit.id,
+          title,
+          description,
+          icon,
+          color,
+          isPrivate,
+        }).unwrap();
         toast.success("Vərdiş yeniləndi");
       } else {
-        await createHabit({ title, description, icon, color }).unwrap();
+        await createHabit({
+          title,
+          description,
+          icon,
+          color,
+          isPrivate,
+        }).unwrap();
         toast.success("Vərdiş əlavə olundu");
         setTitle("");
         setDescription("");
         setIcon(ICONS[0]);
         setColor(COLORS[0]);
+        setIsPrivate(false);
       }
       onOpenChange(false);
     } catch {
@@ -69,7 +84,7 @@ export default function HabitFormDialog({ open, onOpenChange, habit }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent className="max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle>{habit ? "Vərdişi redaktə et" : "Yeni vərdiş"}</DialogTitle>
         </DialogHeader>
@@ -130,6 +145,22 @@ export default function HabitFormDialog({ open, onOpenChange, habit }: Props) {
               ))}
             </div>
           </div>
+
+          <label className="flex items-start gap-3 cursor-pointer rounded-lg border p-3">
+            <input
+              type="checkbox"
+              checked={isPrivate}
+              onChange={(e) => setIsPrivate(e.target.checked)}
+              className="mt-1 h-4 w-4 accent-primary"
+            />
+            <span className="text-sm">
+              <span className="font-medium">🔒 Xüsusi vərdiş</span>
+              <br />
+              <span className="text-muted-foreground">
+                Profilim açıq olsa belə bu vərdiş icmada görünməsin.
+              </span>
+            </span>
+          </label>
 
           <DialogFooter>
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>

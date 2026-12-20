@@ -5,6 +5,7 @@ import { useGetHabitsQuery } from "@/services/api";
 import HabitCard from "@/components/HabitCard";
 import HabitFormDialog from "@/components/HabitFormDialog";
 import TemplatePickerDialog from "@/components/TemplatePickerDialog";
+import ProfileSwitch from "@/components/ProfileSwitch";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -39,6 +40,8 @@ export default function DashboardPage() {
           <Button onClick={() => setCreateOpen(true)}>+ Yeni vərdiş</Button>
         </div>
       </div>
+
+      <ProfileSwitch />
 
       {total > 0 && (
         <Card>

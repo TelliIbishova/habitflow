@@ -12,6 +12,7 @@ const userResponse = (user) => ({
   name: user.name,
   email: user.email,
   role: user.role,
+  isPublic: user.isPublic === true,
 });
 
 exports.register = async (req, res) => {
@@ -75,6 +76,29 @@ exports.me = async (req, res) => {
     if (!user) {
       return res.status(404).json({ message: "İstifadəçi tapılmadı" });
     }
+    res.json({ user: userResponse(user) });
+  } catch (error) {
+    res.status(500).json({ message: "Server xətası" });
+  }
+};
+
+// Profil ayarı: hazırda yalnız "profilim başqalarına görünsün"
+exports.updateProfile = async (req, res) => {
+  try {
+    const { isPublic } = req.body;
+
+    if (typeof isPublic !== "boolean") {
+      return res.status(400).json({ message: "Yanlış dəyər" });
+    }
+
+    const user = await User.findById(req.user.id);
+    if (!user) {
+      return res.status(404).json({ message: "İstifadəçi tapılmadı" });
+    }
+
+    user.isPublic = isPublic;
+    await user.save();
+
     res.json({ user: userResponse(user) });
   } catch (error) {
     res.status(500).json({ message: "Server xətası" });

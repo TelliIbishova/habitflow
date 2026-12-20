@@ -5,6 +5,7 @@ export interface User {
   name: string;
   email: string;
   role: "user" | "admin";
+  isPublic: boolean;
 }
 
 interface AuthState {
@@ -35,6 +36,10 @@ const authSlice = createSlice({
       localStorage.setItem("token", action.payload.token);
       localStorage.setItem("user", JSON.stringify(action.payload.user));
     },
+      updateUser: (state, action: PayloadAction<User>) => {
+      state.user = action.payload;
+      localStorage.setItem("user", JSON.stringify(action.payload));
+    },
     logout: (state) => {
       state.token = null;
       state.user = null;
@@ -44,5 +49,5 @@ const authSlice = createSlice({
   },
 });
 
-export const { setCredentials, logout } = authSlice.actions;
+export const { setCredentials, logout, updateUser } = authSlice.actions;
 export default authSlice.reducer;

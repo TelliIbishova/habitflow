@@ -88,12 +88,11 @@ export default function HabitCard({ habit }: Props) {
               </p>
             )}
             <div className="flex flex-wrap gap-2 mt-2">
-              <Badge
-                variant={habit.currentStreak > 0 ? "default" : "secondary"}
-              >
+              <Badge variant={habit.currentStreak > 0 ? "default" : "secondary"}>
                 🔥 {habit.currentStreak} gün
               </Badge>
               <Badge variant="outline">Rekord: {habit.longestStreak}</Badge>
+              {habit.isPrivate && <Badge variant="outline">🔒 Xüsusi</Badge>}
             </div>
           </div>
 
