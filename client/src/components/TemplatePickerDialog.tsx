@@ -27,9 +27,14 @@ export default function TemplatePickerDialog({ open, onOpenChange }: Props) {
   // Eyni adlı vərdişi artıq əlavə edibsə, düyməni söndür
   const existingTitles = new Set(habits?.map((h) => h.title.toLowerCase()));
 
-  const handleAdd = async (title: string, description: string, icon: string) => {
+  const handleAdd = async (
+    title: string,
+    description: string,
+    icon: string,
+    category: string
+  ) => {
     try {
-      await createHabit({ title, description, icon }).unwrap();
+      await createHabit({ title, description, icon, category }).unwrap();
       toast.success(`"${title}" əlavə olundu`);
     } catch {
       toast.error("Əlavə olunmadı. Yenidən cəhd edin.");
@@ -83,7 +88,9 @@ export default function TemplatePickerDialog({ open, onOpenChange }: Props) {
                   className="shrink-0"
                   variant={already ? "ghost" : "outline"}
                   disabled={already || adding}
-                  onClick={() => handleAdd(t.title, t.description, t.icon)}
+                  onClick={() =>
+                    handleAdd(t.title, t.description, t.icon, t.category)
+                  }
                 >
                   {already ? "✓ Əlavə olunub" : "Əlavə et"}
                 </Button>

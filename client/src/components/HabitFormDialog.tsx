@@ -5,7 +5,7 @@ import {
   useUpdateHabitMutation,
   type Habit,
 } from "@/services/api";
-import { CATEGORIES, CATEGORY_ICONS } from "@/lib/categories";
+import { CATEGORIES } from "@/lib/categories";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -130,7 +130,7 @@ export default function HabitFormDialog({ open, onOpenChange, habit }: Props) {
                       : "border-border hover:bg-muted"
                   }`}
                 >
-                  {CATEGORY_ICONS[c]} {c}
+                  {c}
                 </button>
               ))}
             </div>

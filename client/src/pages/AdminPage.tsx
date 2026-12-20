@@ -22,6 +22,7 @@ import {
   useUpdateTemplateMutation,
   type Template,
 } from "@/services/api";
+import { CATEGORIES } from "@/lib/categories";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -49,6 +50,13 @@ import {
 const errMsg = (err: unknown) =>
   (err as { data?: { message?: string } })?.data?.message ||
   "Əməliyyat alınmadı";
+
+const tooltipStyle = {
+  backgroundColor: "var(--card)",
+  border: "1px solid var(--border)",
+  borderRadius: 8,
+  color: "var(--foreground)",
+};
 
 /* ---------------- Ümumi baxış ---------------- */
 function Overview() {
@@ -89,18 +97,18 @@ function Overview() {
           <div className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chart}>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" strokeOpacity={0.15} />
+                <CartesianGrid
+                  strokeDasharray="3 3"
+                  vertical={false}
+                  stroke="currentColor"
+                  strokeOpacity={0.15}
+                />
                 <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip
-  contentStyle={{
-    backgroundColor: "var(--card)",
-    border: "1px solid var(--border)",
-    borderRadius: 8,
-    color: "var(--foreground)",
-  }}
-  formatter={(v) => [v, "Yeni istifadəçi"]}
-/>
+                  contentStyle={tooltipStyle}
+                  formatter={(v) => [v, "Yeni istifadəçi"]}
+                />
                 <Bar dataKey="count" fill="#729E58" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -260,9 +268,14 @@ function TemplateFormDialog({
   onOpenChange: (o: boolean) => void;
   template?: Template;
 }) {
+  const initialCategory =
+    template && (CATEGORIES as readonly string[]).includes(template.category)
+      ? template.category
+      : "Digər";
+
   const [title, setTitle] = useState(template?.title ?? "");
   const [description, setDescription] = useState(template?.description ?? "");
-  const [category, setCategory] = useState(template?.category ?? "Ümumi");
+  const [category, setCategory] = useState<string>(initialCategory);
   const [icon, setIcon] = useState(template?.icon ?? "⭐");
 
   const [create, { isLoading: creating }] = useCreateTemplateMutation();
@@ -272,7 +285,13 @@ function TemplateFormDialog({
     e.preventDefault();
     try {
       if (template) {
-        await update({ id: template.id, title, description, category, icon }).unwrap();
+        await update({
+          id: template.id,
+          title,
+          description,
+          category,
+          icon,
+        }).unwrap();
         toast.success("Şablon yeniləndi");
       } else {
         await create({ title, description, category, icon }).unwrap();
@@ -312,11 +331,18 @@ function TemplateFormDialog({
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-2">
               <Label htmlFor="t-cat">Kateqoriya</Label>
-              <Input
+              <select
                 id="t-cat"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-              />
+                className="h-9 w-full rounded-md border bg-background px-3 text-sm"
+              >
+                {CATEGORIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
             </div>
             <div className="space-y-2">
               <Label htmlFor="t-icon">İkon (emoji)</Label>
@@ -377,7 +403,9 @@ function Templates() {
               <div className="text-3xl">{t.icon}</div>
               <div className="flex-1 min-w-0">
                 <div className="font-semibold">{t.title}</div>
-                <div className="text-sm text-muted-foreground truncate">{t.description}</div>
+                <div className="text-sm text-muted-foreground truncate">
+                  {t.description}
+                </div>
                 <Badge variant="secondary" className="mt-1">
                   {t.category}
                 </Badge>
@@ -385,7 +413,11 @@ function Templates() {
               <Button size="sm" variant="outline" onClick={() => setEditing(t)}>
                 Redaktə
               </Button>
-              <Button size="sm" variant="destructive" onClick={() => handleDelete(t.id)}>
+              <Button
+                size="sm"
+                variant="destructive"
+                onClick={() => handleDelete(t.id)}
+              >
                 Sil
               </Button>
             </CardContent>

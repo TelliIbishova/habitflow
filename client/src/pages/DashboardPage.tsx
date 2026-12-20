@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useSelector } from "react-redux";
 import type { RootState } from "@/app/store";
 import { useGetHabitsQuery } from "@/services/api";
-import { CATEGORIES, CATEGORY_ICONS } from "@/lib/categories";
+import { CATEGORIES } from "@/lib/categories";
 import HabitCard from "@/components/HabitCard";
 import HabitFormDialog from "@/components/HabitFormDialog";
 import TemplatePickerDialog from "@/components/TemplatePickerDialog";
@@ -120,7 +120,7 @@ export default function DashboardPage() {
                     : "hover:bg-muted"
                 }`}
               >
-                {c === "all" ? "Bütün kateqoriyalar" : `${CATEGORY_ICONS[c]} ${c}`}
+                {c === "all" ? "Bütün kateqoriyalar" : c}
               </button>
             ))}
           </div>

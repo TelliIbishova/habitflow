@@ -6,7 +6,6 @@ import {
   useUpdateHabitMutation,
   type Habit,
 } from "@/services/api";
-import { CATEGORY_ICONS } from "@/lib/categories";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -92,9 +91,7 @@ export default function HabitCard({ habit }: Props) {
               <Badge variant={habit.currentStreak > 0 ? "default" : "secondary"}>
                 🔥 {habit.currentStreak} gün
               </Badge>
-              <Badge variant="outline">
-                {CATEGORY_ICONS[habit.category] ?? "✨"} {habit.category}
-              </Badge>
+              <Badge variant="outline">{habit.category}</Badge>
               <Badge variant="outline">Rekord: {habit.longestStreak}</Badge>
               {habit.isPrivate && <Badge variant="outline">🔒 Xüsusi</Badge>}
             </div>
