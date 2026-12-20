@@ -101,7 +101,7 @@ function Overview() {
   }}
   formatter={(v) => [v, "Yeni istifadəçi"]}
 />
-                <Bar dataKey="count" fill="#4F8CC9" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="count" fill="#729E58" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

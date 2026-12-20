@@ -86,7 +86,7 @@ export default function StatsPage() {
   formatter={(value) => [value, "Tamamlanan vərdiş"]}
   labelFormatter={(label) => `Tarix: ${label}`}
 />
-                  <Bar dataKey="count" fill="#4F8CC9" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="count" fill="#729E58" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -117,7 +117,7 @@ export default function StatsPage() {
   }}
   formatter={(value) => [value, "Dəfə işarələnib"]}
 />
-                  <Bar dataKey="total" fill="#4F8CC9" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="total" fill="#729E58" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
