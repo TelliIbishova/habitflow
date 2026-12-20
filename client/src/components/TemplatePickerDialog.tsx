@@ -38,7 +38,7 @@ export default function TemplatePickerDialog({ open, onOpenChange }: Props) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-h-[80vh] overflow-y-auto">
+      <DialogContent className="w-[calc(100vw-2rem)] max-w-lg max-h-[85vh] overflow-hidden flex flex-col gap-4 p-5 sm:p-6">
         <DialogHeader>
           <DialogTitle>Hazır şablonlar</DialogTitle>
           <DialogDescription>
@@ -46,41 +46,46 @@ export default function TemplatePickerDialog({ open, onOpenChange }: Props) {
           </DialogDescription>
         </DialogHeader>
 
-        {isLoading && <p className="text-gray-500">Yüklənir...</p>}
+        <div className="flex-1 overflow-y-auto overflow-x-hidden space-y-2 pr-1">
+          {isLoading && <p className="text-muted-foreground">Yüklənir...</p>}
 
-        {templates?.length === 0 && (
-          <p className="text-gray-500 text-center py-6">
-            Hələ şablon yoxdur. Admin tezliklə əlavə edəcək.
-          </p>
-        )}
+          {templates?.length === 0 && (
+            <p className="text-muted-foreground text-center py-6">
+              Hələ şablon yoxdur. Admin tezliklə əlavə edəcək.
+            </p>
+          )}
 
-        <div className="space-y-2">
           {templates?.map((t) => {
             const already = existingTitles.has(t.title.toLowerCase());
             return (
               <div
                 key={t.id}
-                className="flex items-center gap-3 border rounded-lg p-3"
+                className="flex items-start gap-3 border rounded-lg p-3 bg-card"
               >
-                <div className="text-2xl">{t.icon}</div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-medium">{t.title}</div>
-                  {t.description && (
-                    <div className="text-sm text-gray-500 truncate">
-                      {t.description}
-                    </div>
-                  )}
-                  <Badge variant="secondary" className="mt-1">
-                    {t.category}
-                  </Badge>
+                <div className="text-2xl w-10 h-10 shrink-0 flex items-center justify-center rounded-lg bg-primary/10">
+                  {t.icon}
                 </div>
+
+                <div className="flex-1 min-w-0 space-y-1">
+                  <div className="font-medium leading-tight break-words">
+                    {t.title}
+                  </div>
+                  {t.description && (
+                    <p className="text-sm text-muted-foreground leading-snug break-words line-clamp-2">
+                      {t.description}
+                    </p>
+                  )}
+                  <Badge variant="secondary">{t.category}</Badge>
+                </div>
+
                 <Button
                   size="sm"
+                  className="shrink-0"
                   variant={already ? "ghost" : "outline"}
                   disabled={already || adding}
                   onClick={() => handleAdd(t.title, t.description, t.icon)}
                 >
-                  {already ? "Əlavə olunub" : "Əlavə et"}
+                  {already ? "✓ Əlavə olunub" : "Əlavə et"}
                 </Button>
               </div>
             );
