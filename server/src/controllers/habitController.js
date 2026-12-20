@@ -1,5 +1,6 @@
 const Habit = require("../models/Habit");
 const HabitLog = require("../models/HabitLog");
+const { CATEGORIES } = require("../models/Habit");
 const { toDateString, shiftDay, calculateStreaks } = require("../utils/streak");
 
 // Bütün vərdişlər (bugünkü vəziyyət və streak ilə birlikdə)
@@ -25,6 +26,7 @@ exports.getHabits = async (req, res) => {
         description: habit.description,
         color: habit.color,
         icon: habit.icon,
+        category: habit.category || "Digər",
         isPrivate: habit.isPrivate === true,
         doneToday: dates.includes(today),
         currentStreak: current,
@@ -42,7 +44,7 @@ exports.getHabits = async (req, res) => {
 // Yeni vərdiş
 exports.createHabit = async (req, res) => {
   try {
-    const { title, description, color, icon, isPrivate } = req.body;
+    const { title, description, color, icon, isPrivate, category } = req.body;
 
     if (!title || !title.trim()) {
       return res.status(400).json({ message: "Vərdişin adı tələb olunur" });
@@ -54,6 +56,7 @@ exports.createHabit = async (req, res) => {
       description,
       color,
       icon,
+      category: CATEGORIES.includes(category) ? category : "Digər",
       isPrivate: isPrivate === true,
     });
 
@@ -66,7 +69,8 @@ exports.createHabit = async (req, res) => {
 // Vərdişi redaktə et
 exports.updateHabit = async (req, res) => {
   try {
-    const { title, description, color, icon, isArchived, isPrivate } = req.body;
+    const { title, description, color, icon, isArchived, isPrivate, category } =
+      req.body;
 
     const habit = await Habit.findOne({
       _id: req.params.id,
@@ -82,6 +86,9 @@ exports.updateHabit = async (req, res) => {
     if (icon !== undefined) habit.icon = icon;
     if (isArchived !== undefined) habit.isArchived = isArchived;
     if (isPrivate !== undefined) habit.isPrivate = isPrivate === true;
+    if (category !== undefined && CATEGORIES.includes(category)) {
+      habit.category = category;
+    }
 
     await habit.save();
     res.json(habit);
@@ -176,7 +183,6 @@ exports.getStats = async (req, res) => {
       last120Days.push({ date, count: counts[date] || 0 });
     }
 
-    // Köhnə diaqram üçün: son 30 gün
     const last30Days = last120Days.slice(-30);
 
     res.json({ habitCount, totalLogs, last30Days, last120Days });

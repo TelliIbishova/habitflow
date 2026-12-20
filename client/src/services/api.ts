@@ -19,6 +19,7 @@ export interface Habit {
   description: string;
   color: string;
   icon: string;
+  category: string;
   isPrivate: boolean;
   doneToday: boolean;
   currentStreak: number;
@@ -33,6 +34,7 @@ export interface HabitInput {
   icon?: string;
   isArchived?: boolean;
   isPrivate?: boolean;
+  category?: string;
 }
 
 export interface Stats {
@@ -91,6 +93,7 @@ export interface PublicHabit {
   title: string;
   icon: string;
   color: string;
+  category: string;
   doneToday: boolean;
   currentStreak: number;
   longestStreak: number;

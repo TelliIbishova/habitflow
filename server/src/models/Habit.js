@@ -1,5 +1,7 @@
 const mongoose = require("mongoose");
 
+const CATEGORIES = ["Sağlamlıq", "Təhsil", "Karyera", "Ev", "Maliyyə", "Digər"];
+
 const habitSchema = new mongoose.Schema(
   {
     user: {
@@ -11,6 +13,7 @@ const habitSchema = new mongoose.Schema(
     description: { type: String, trim: true, default: "" },
     color: { type: String, default: "#6366f1" },
     icon: { type: String, default: "⭐" },
+    category: { type: String, enum: CATEGORIES, default: "Digər" },
     isArchived: { type: Boolean, default: false },
     // Xüsusi vərdiş: profil açıq olsa belə başqalarına göstərilmir
     isPrivate: { type: Boolean, default: false },
@@ -19,3 +22,4 @@ const habitSchema = new mongoose.Schema(
 );
 
 module.exports = mongoose.model("Habit", habitSchema);
+module.exports.CATEGORIES = CATEGORIES;

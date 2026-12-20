@@ -28,6 +28,7 @@ const buildHabits = async (userId, today) => {
       title: habit.title,
       icon: habit.icon,
       color: habit.color,
+      category: habit.category || "Digər",
       doneToday: dates.includes(today),
       currentStreak: current,
       longestStreak: longest,

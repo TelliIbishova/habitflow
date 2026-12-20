@@ -5,6 +5,7 @@ import {
   useUpdateHabitMutation,
   type Habit,
 } from "@/services/api";
+import { CATEGORIES, CATEGORY_ICONS } from "@/lib/categories";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -41,6 +42,7 @@ export default function HabitFormDialog({ open, onOpenChange, habit }: Props) {
   const [icon, setIcon] = useState(habit?.icon ?? ICONS[0]);
   const [color, setColor] = useState(habit?.color ?? COLORS[0]);
   const [isPrivate, setIsPrivate] = useState(habit?.isPrivate ?? false);
+  const [category, setCategory] = useState<string>(habit?.category ?? "Digər");
 
   const [createHabit, { isLoading: creating }] = useCreateHabitMutation();
   const [updateHabit, { isLoading: updating }] = useUpdateHabitMutation();
@@ -59,6 +61,7 @@ export default function HabitFormDialog({ open, onOpenChange, habit }: Props) {
           icon,
           color,
           isPrivate,
+          category,
         }).unwrap();
         toast.success("Vərdiş yeniləndi");
       } else {
@@ -68,6 +71,7 @@ export default function HabitFormDialog({ open, onOpenChange, habit }: Props) {
           icon,
           color,
           isPrivate,
+          category,
         }).unwrap();
         toast.success("Vərdiş əlavə olundu");
         setTitle("");
@@ -75,6 +79,7 @@ export default function HabitFormDialog({ open, onOpenChange, habit }: Props) {
         setIcon(ICONS[0]);
         setColor(COLORS[0]);
         setIsPrivate(false);
+        setCategory("Digər");
       }
       onOpenChange(false);
     } catch {
@@ -109,6 +114,26 @@ export default function HabitFormDialog({ open, onOpenChange, habit }: Props) {
               onChange={(e) => setDescription(e.target.value)}
               rows={2}
             />
+          </div>
+
+          <div className="space-y-2">
+            <Label>Kateqoriya</Label>
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => setCategory(c)}
+                  className={`text-sm px-3 py-1.5 rounded-md border transition-colors ${
+                    category === c
+                      ? "border-primary bg-primary/10 font-medium"
+                      : "border-border hover:bg-muted"
+                  }`}
+                >
+                  {CATEGORY_ICONS[c]} {c}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="space-y-2">
