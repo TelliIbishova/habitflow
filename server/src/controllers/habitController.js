@@ -66,7 +66,7 @@ exports.createHabit = async (req, res) => {
 // Vərdişi redaktə et
 exports.updateHabit = async (req, res) => {
   try {
-    const { title, description, color, icon, isArchived , isPrivate } = req.body;
+    const { title, description, color, icon, isArchived, isPrivate } = req.body;
 
     const habit = await Habit.findOne({
       _id: req.params.id,
@@ -149,11 +149,11 @@ exports.checkHabit = async (req, res) => {
   }
 };
 
-// Statistika: ümumi rəqəmlər və son 30 günün diaqramı üçün data
+// Statistika: ümumi rəqəmlər, son 30 gün və heatmap üçün son 120 gün
 exports.getStats = async (req, res) => {
   try {
     const today = toDateString(new Date());
-    const from = shiftDay(today, -29);
+    const from120 = shiftDay(today, -119);
 
     const habitCount = await Habit.countDocuments({
       user: req.user.id,
@@ -162,7 +162,7 @@ exports.getStats = async (req, res) => {
     const totalLogs = await HabitLog.countDocuments({ user: req.user.id });
     const recentLogs = await HabitLog.find({
       user: req.user.id,
-      date: { $gte: from, $lte: today },
+      date: { $gte: from120, $lte: today },
     });
 
     const counts = {};
@@ -170,13 +170,16 @@ exports.getStats = async (req, res) => {
       counts[l.date] = (counts[l.date] || 0) + 1;
     });
 
-    const last30Days = [];
-    for (let i = 29; i >= 0; i--) {
+    const last120Days = [];
+    for (let i = 119; i >= 0; i--) {
       const date = shiftDay(today, -i);
-      last30Days.push({ date, count: counts[date] || 0 });
+      last120Days.push({ date, count: counts[date] || 0 });
     }
 
-    res.json({ habitCount, totalLogs, last30Days });
+    // Köhnə diaqram üçün: son 30 gün
+    const last30Days = last120Days.slice(-30);
+
+    res.json({ habitCount, totalLogs, last30Days, last120Days });
   } catch (error) {
     res.status(500).json({ message: "Server xətası" });
   }

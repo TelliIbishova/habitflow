@@ -39,6 +39,7 @@ export interface Stats {
   habitCount: number;
   totalLogs: number;
   last30Days: { date: string; count: number }[];
+  last120Days: { date: string; count: number }[];
 }
 
 export interface AdminUser {
@@ -101,7 +102,7 @@ export interface PublicProfile {
   name: string;
   joinedAt: string;
   habits: PublicHabit[];
-  last30Days: { date: string; count: number }[];
+  last120Days: { date: string; count: number }[];
 }
 const rawBaseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_API_URL,

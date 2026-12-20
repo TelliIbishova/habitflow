@@ -8,7 +8,15 @@ import {
   YAxis,
 } from "recharts";
 import { useGetHabitsQuery, useGetStatsQuery } from "@/services/api";
+import Heatmap from "@/components/Heatmap";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+const tooltipStyle = {
+  backgroundColor: "var(--card)",
+  border: "1px solid var(--border)",
+  borderRadius: 8,
+  color: "var(--foreground)",
+};
 
 export default function StatsPage() {
   const { data: stats, isLoading: statsLoading } = useGetStatsQuery();
@@ -19,7 +27,9 @@ export default function StatsPage() {
   }
 
   if (!stats || !habits) {
-    return <p className="text-destructive">Statistika yüklənmədi. Serveri yoxlayın.</p>;
+    return (
+      <p className="text-destructive">Statistika yüklənmədi. Serveri yoxlayın.</p>
+    );
   }
 
   const doneToday = habits.filter((h) => h.doneToday).length;
@@ -41,7 +51,6 @@ export default function StatsPage() {
   const habitData = habits.map((h) => ({
     name: h.title.length > 14 ? h.title.slice(0, 14) + "…" : h.title,
     total: h.totalDone,
-    color: h.color,
   }));
 
   return (
@@ -62,6 +71,15 @@ export default function StatsPage() {
 
       <Card>
         <CardHeader>
+          <CardTitle>Aktivlik təqvimi (son 120 gün)</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Heatmap days={stats.last120Days} />
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
           <CardTitle>Son 30 gün</CardTitle>
         </CardHeader>
         <CardContent>
@@ -73,19 +91,19 @@ export default function StatsPage() {
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={dailyData}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" strokeOpacity={0.15} />
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    stroke="currentColor"
+                    strokeOpacity={0.15}
+                  />
                   <XAxis dataKey="date" tick={{ fontSize: 11 }} interval={4} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip
-  contentStyle={{
-    backgroundColor: "var(--card)",
-    border: "1px solid var(--border)",
-    borderRadius: 8,
-    color: "var(--foreground)",
-  }}
-  formatter={(value) => [value, "Tamamlanan vərdiş"]}
-  labelFormatter={(label) => `Tarix: ${label}`}
-/>
+                    contentStyle={tooltipStyle}
+                    formatter={(value) => [value, "Tamamlanan vərdiş"]}
+                    labelFormatter={(label) => `Tarix: ${label}`}
+                  />
                   <Bar dataKey="count" fill="#729E58" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -100,23 +118,25 @@ export default function StatsPage() {
         </CardHeader>
         <CardContent>
           {habits.length === 0 ? (
-            <p className="text-muted-foreground text-center py-8">Hələ vərdişin yoxdur.</p>
+            <p className="text-muted-foreground text-center py-8">
+              Hələ vərdişin yoxdur.
+            </p>
           ) : (
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={habitData}>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="currentColor" strokeOpacity={0.15} />
+                  <CartesianGrid
+                    strokeDasharray="3 3"
+                    vertical={false}
+                    stroke="currentColor"
+                    strokeOpacity={0.15}
+                  />
                   <XAxis dataKey="name" tick={{ fontSize: 11 }} />
                   <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                   <Tooltip
-  contentStyle={{
-    backgroundColor: "var(--card)",
-    border: "1px solid var(--border)",
-    borderRadius: 8,
-    color: "var(--foreground)",
-  }}
-  formatter={(value) => [value, "Dəfə işarələnib"]}
-/>
+                    contentStyle={tooltipStyle}
+                    formatter={(value) => [value, "Dəfə işarələnib"]}
+                  />
                   <Bar dataKey="total" fill="#729E58" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>

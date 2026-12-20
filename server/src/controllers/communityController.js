@@ -82,7 +82,7 @@ exports.getPublicProfile = async (req, res) => {
     }
 
     const today = toDateString(new Date());
-    const from = shiftDay(today, -29);
+    const from = shiftDay(today, -119);
 
     const habits = await buildHabits(user._id, today);
     const habitIds = habits.map((h) => h.id);
@@ -97,10 +97,10 @@ exports.getPublicProfile = async (req, res) => {
       counts[l.date] = (counts[l.date] || 0) + 1;
     });
 
-    const last30Days = [];
-    for (let i = 29; i >= 0; i--) {
+    const last120Days = [];
+    for (let i = 119; i >= 0; i--) {
       const date = shiftDay(today, -i);
-      last30Days.push({ date, count: counts[date] || 0 });
+      last120Days.push({ date, count: counts[date] || 0 });
     }
 
     res.json({
@@ -108,7 +108,7 @@ exports.getPublicProfile = async (req, res) => {
       name: user.name,
       joinedAt: user.createdAt,
       habits,
-      last30Days,
+      last120Days,
     });
   } catch (error) {
     res.status(404).json({ message: "Profil tapılmadı və ya gizlidir" });
